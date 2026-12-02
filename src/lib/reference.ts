@@ -9,7 +9,7 @@ export async function referenceImage(wikiTitle: string): Promise<string | null> 
     const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}`);
     const body = res.ok ? await res.json() : null;
     const src: unknown = body?.thumbnail?.source;
-    const url = typeof src === 'string' && src.startsWith('https://upload.wikimedia.org/') ? src : null;
+    const url = typeof src === 'string' && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(src) ? src : null;
     cache.set(wikiTitle, url);
     return url;
   } catch {
