@@ -5,4 +5,4 @@
 - Per-user spend cap ($1.50/month default) lives in `server/handler.ts` + `server/config.ts`. Prices in config must match the model.
 - Field-test logic and the mineral reference set are in `shared/` and are used by both app and server.
 - Before committing: `npm test` and `npm run build` must pass.
-- The pre-rebuild Gemini version is preserved at tag `v2-final`.
+- The pre-rebuild Gemini version is preserved on branch `v2-archive`.
