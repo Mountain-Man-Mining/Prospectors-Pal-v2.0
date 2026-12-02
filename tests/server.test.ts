@@ -148,6 +148,27 @@ describe('server', () => {
   });
 });
 
+describe('anthropic request', () => {
+  it('does not force tool_choice (Sonnet 5.5 rejects it)', async () => {
+    const { call, anth } = setup();
+    const t = await session(call);
+    await identify(call, t);
+    expect(anth.calls[0].tool_choice.type).toBe('auto');
+  });
+
+  it('accepts a plain-JSON text answer if the model skips the tool', async () => {
+    const { call } = setup();
+    const t = await session(call);
+    const textOnly = (async () => new Response(JSON.stringify({
+      usage: { input_tokens: 2000, output_tokens: 300 },
+      content: [{ type: 'text', text: 'Here you go: {"status":"ok","photo_quality":"good","photo_tip":"","summary":"Glassy.","candidates":[{"id":"quartz","name":"Quartz","visual_match":"strong","evidence":"glassy"}]}' }],
+    }), { status: 200 })) as typeof fetch;
+    const r = await identify(call, t, textOnly);
+    expect(r.status).toBe(200);
+    expect(JSON.parse(await r.text()).result.candidates[0].id).toBe('quartz');
+  });
+});
+
 describe('model output parsing', () => {
   it('maps unknown ids to other, drops junk and caps length', () => {
     const r = parseToolInput({ status: 'ok', photo_quality: 'nope', candidates: [
