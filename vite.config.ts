@@ -1,23 +1,9 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-  // Load env file based on `mode` in the current working directory.
-  // Set the third parameter to '' to load all env regardless of the `VITE_` prefix.
-  const env = loadEnv(mode, (process as any).cwd(), '');
-
-  return {
-    plugins: [react()],
-    build: {
-      outDir: 'dist',
-      sourcemap: true
-    },
-    server: {
-      port: 3000
-    },
-    define: {
-      // safely expose only the API_KEY, not the entire process.env object
-      'process.env.API_KEY': JSON.stringify(env.API_KEY)
-    }
-  };
+// No secrets are read here: the Anthropic key only exists on the server.
+export default defineConfig({
+  plugins: [react()],
+  build: { outDir: 'dist', sourcemap: false, target: ['es2020', 'safari14'] },
+  server: { port: 5173 },
 });

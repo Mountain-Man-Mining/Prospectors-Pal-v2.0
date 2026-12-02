@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-ink-950 text-slate-100 font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold min-h-[52px] px-5 transition active:scale-[0.98] disabled:opacity-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-400/60;
+}
+.btn-gold { @apply btn bg-gold-400 text-ink-950 hover:bg-gold-300; }
+.btn-ghost { @apply btn border-2 border-slate-600 text-slate-100 hover:border-gold-400; }
+.card { @apply rounded-2xl bg-ink-800 border border-slate-700/70; }
