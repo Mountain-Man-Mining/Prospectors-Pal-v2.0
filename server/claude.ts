@@ -127,7 +127,7 @@ export async function callClaude(
   const inputTokens = Number(body?.usage?.input_tokens) || 0;
   const outputTokens = Number(body?.usage?.output_tokens) || 0;
   if (!res.ok) {
-    return { result: null, inputTokens, outputTokens, error: `anthropic ${res.status}: ${body?.error?.type ?? 'error'}` };
+    return { result: null, inputTokens, outputTokens, error: `anthropic ${res.status}: ${body?.error?.type ?? 'error'}: ${String(body?.error?.message ?? '').slice(0, 300)}` };
   }
   const tool = Array.isArray(body?.content) ? body.content.find((b: any) => b?.type === 'tool_use') : null;
   if (!tool) return { result: null, inputTokens, outputTokens, error: 'no tool output' };
